@@ -1,16 +1,19 @@
-import { useRef } from 'react'
+import { useRef, type PointerEvent } from 'react'
 import { roadmapItems } from '../../data/content'
 
 export function Roadmap() {
-  const scroller = useRef(null)
-  const drag = useRef(null)
-  const startDrag = event => {
+  const scroller = useRef<HTMLDivElement>(null)
+  const drag = useRef<{ x: number; left: number } | null>(null)
+  const startDrag = (event: PointerEvent<HTMLDivElement>) => {
+    if (!scroller.current) return
     drag.current = { x: event.clientX, left: scroller.current.scrollLeft }
     scroller.current.classList.add('is-dragging')
     scroller.current.setPointerCapture(event.pointerId)
   }
-  const dragTrack = event => {
-    if (drag.current) scroller.current.scrollLeft = drag.current.left - (event.clientX - drag.current.x)
+  const dragTrack = (event: PointerEvent<HTMLDivElement>) => {
+    if (drag.current && scroller.current) {
+      scroller.current.scrollLeft = drag.current.left - (event.clientX - drag.current.x)
+    }
   }
   const stopDrag = () => {
     drag.current = null

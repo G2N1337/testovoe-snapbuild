@@ -239,3 +239,11 @@ html.menu-is-open,html.menu-is-open body{overflow:hidden}
 .metric strong{line-height:1;letter-spacing:-1.5px}
 .results .quote>div{margin-top:72px}
 @media(max-width:767px){.results .quote>div{margin-top:48px}}
+
+/* The asymmetric results grid is desktop-only; tablet and mobile read as one flow. */
+@media(max-width:1023px){
+  .results .result-grid{display:flex;flex-direction:column;gap:20px}
+  .results .quote{grid-column:auto;grid-row:auto}
+  .results .metric{min-height:190px}
+  .results .metric.dark{grid-column:auto}
+}

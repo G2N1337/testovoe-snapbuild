@@ -1,7 +1,12 @@
 import { useState } from 'react'
 import { faqs } from '../../data/content'
 
-function FAQItem({ question, answer }) {
+interface FAQItemProps {
+  question: string
+  answer: string
+}
+
+function FAQItem({ question, answer }: FAQItemProps) {
   const [open, setOpen] = useState(false)
   return <article className={`faq-item${open ? ' is-open' : ''}`}>
     <button className="faq-head" type="button" aria-expanded={open} onClick={() => setOpen(!open)}><span>{question}</span><i className="faq-icon" aria-hidden="true" /></button>

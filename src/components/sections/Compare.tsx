@@ -1,7 +1,11 @@
 import { asset } from '../../constants/assets'
 import { comparisonHead, comparisonRows } from '../../data/content'
 
-function ComparisonValue({ value }) {
+interface ComparisonValueProps {
+  value: string
+}
+
+function ComparisonValue({ value }: ComparisonValueProps) {
   if (value === 'ai-editor') return <><img src={asset('check.svg')} alt="" />+ ИИ</>
   if (value === 'check') return <img src={asset('check.svg')} alt="Есть" />
   if (value === '100% точность') return <>100%<br />точность</>

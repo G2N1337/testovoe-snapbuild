@@ -21,12 +21,12 @@ export function UseCases() {
     return () => clearTimeout(timer)
   }, [tab, active, cycle])
 
-  const selectTab = index => {
+  const selectTab = (index: number) => {
     setTab(index)
     setActive(0)
     setCycle(value => value + 1)
   }
-  const selectItem = index => {
+  const selectItem = (index: number) => {
     setActive(index)
     setCycle(value => value + 1)
   }

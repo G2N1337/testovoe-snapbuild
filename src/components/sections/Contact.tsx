@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import { isLeadFormValid } from '../../utils/validation'
 import { ArrowIcon } from '../ui/Icons'
 
 export function Contact() {
   const [sent, setSent] = useState(false)
   const [error, setError] = useState('')
-  const submit = event => {
+  const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!isLeadFormValid(new FormData(event.currentTarget))) {
       setError('Заполните имя и укажите корректный рабочий email')

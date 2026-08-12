@@ -1,6 +1,6 @@
 import { asset } from '../constants/assets'
 
-const fonts = [
+const fonts: ReadonlyArray<readonly [string, number]> = [
   ['4efb64c98564a485.woff2', 300],
   ['a19207ee16183cf9.woff2', 400],
   ['71a270ac7a117604.woff2', 500],

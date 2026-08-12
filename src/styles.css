@@ -247,3 +247,23 @@ html.menu-is-open,html.menu-is-open body{overflow:hidden}
   .results .metric{min-height:190px}
   .results .metric.dark{grid-column:auto}
 }
+
+/* Sections reveal once as they enter the viewport. */
+.scroll-reveal{
+  opacity:0;
+  transform:translate3d(0,32px,0);
+  transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);
+  will-change:opacity,transform;
+}
+.scroll-reveal.is-revealed{
+  opacity:1;
+  transform:translate3d(0,0,0);
+  will-change:auto;
+}
+@media(prefers-reduced-motion:reduce){
+  .scroll-reveal{
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+}

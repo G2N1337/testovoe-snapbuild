@@ -14,8 +14,11 @@ import { Roadmap } from './components/sections/Roadmap'
 import { Roles } from './components/sections/Roles'
 import { Security } from './components/sections/Security'
 import { UseCases } from './components/sections/UseCases'
+import { useScrollReveal } from './hooks/useScrollReveal'
 
 export default function App() {
+  useScrollReveal()
+
   return <>
     <Header />
     <main>
